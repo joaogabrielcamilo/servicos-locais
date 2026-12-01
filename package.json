@@ -22,7 +22,8 @@
   "homepage": "https://github.com/joaogabrielcamilo/servicos-locais#readme",
   "dependencies": {
     "bootstrap": "5.3.8",
-    "jquery": "^4.0.0",
+    "jquery": "3.7.1",
+    "jquery-mask-plugin": "1.14.16",
     "uuid": "^14.0.2"
   },
   "devDependencies": {
