@@ -84,8 +84,10 @@ campoCep.addEventListener("blur", async function () {
 
         // Preenche os campos com os dados recebidos.
         campoCep.setCustomValidity("");
+        campoCidade.setCustomValidity("");
         campoEstado.setCustomValidity("");
         campoCep.classList.remove("is-invalid");
+        campoCidade.classList.remove("is-invalid");
         campoEstado.classList.remove("is-invalid");
         campoLogradouro.value = endereco.logradouro || "";
         campoBairro.value = endereco.bairro || "";

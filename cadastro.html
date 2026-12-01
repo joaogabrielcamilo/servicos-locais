@@ -47,7 +47,6 @@
 
         <main class="container pagina px-3 py-4 flex-grow-1" id="conteudo">
             <section aria-labelledby="tituloCadastro">
-                <p class="rotulo azul mb-1">Passo 1 de 2</p>
                 <h1 id="tituloCadastro" class="h4 mb-4">Cadastro de Profissional</h1>
                 <form id="formCadastro">
                     <div class="row g-4">
@@ -108,6 +107,10 @@
                                                 </label>
                                             </div>
                                         </div>
+                                        <div class="form-check mb-3">
+                                            <input type="checkbox" id="emergenciaCadastro" name="emergencia" class="form-check-input">
+                                            <label for="emergenciaCadastro" class="form-check-label">Realizo atendimentos emergenciais</label>
+                                        </div>
                                         <div class="d-flex justify-content-between align-items-center">
                                             <label for="descricaoCadastro" class="form-label">Descrição curta</label>
                                             <small class="cor-suave" id="contagemCadastro">0/160</small>
@@ -130,16 +133,44 @@
                                             </div>
                                             <div class="col-4 col-md-2">
                                                 <label for="estadoCadastro" class="form-label">Estado</label>
-                                                <input id="estadoCadastro" name="estado" class="form-control" type="text" maxlength="2" required>
+                                                <select id="estadoCadastro" name="estado" class="form-select pe-4" required>
+                                                    <option value="">UF</option>
+                                                    <option value="AC">AC</option>
+                                                    <option value="AL">AL</option>
+                                                    <option value="AP">AP</option>
+                                                    <option value="AM">AM</option>
+                                                    <option value="BA">BA</option>
+                                                    <option value="CE">CE</option>
+                                                    <option value="DF">DF</option>
+                                                    <option value="ES">ES</option>
+                                                    <option value="GO">GO</option>
+                                                    <option value="MA">MA</option>
+                                                    <option value="MT">MT</option>
+                                                    <option value="MS">MS</option>
+                                                    <option value="MG">MG</option>
+                                                    <option value="PA">PA</option>
+                                                    <option value="PB">PB</option>
+                                                    <option value="PR">PR</option>
+                                                    <option value="PE">PE</option>
+                                                    <option value="PI">PI</option>
+                                                    <option value="RJ">RJ</option>
+                                                    <option value="RN">RN</option>
+                                                    <option value="RS">RS</option>
+                                                    <option value="RO">RO</option>
+                                                    <option value="RR">RR</option>
+                                                    <option value="SC">SC</option>
+                                                    <option value="SP">SP</option>
+                                                    <option value="SE">SE</option>
+                                                    <option value="TO">TO</option>
+                                                </select>
                                             </div>
                                         </div>
                                         <div id="mensagemViaCep" class="alert mt-3 mb-0 d-none" role="status" aria-live="polite"></div>
-                                        <div id="mensagemCadastro" class="alert alert-success mt-3 mb-0 d-none" role="status" aria-live="polite">Dados validados com sucesso. O cadastro ainda não foi enviado.</div>
+                                        <div id="mensagemCadastro" class="alert alert-success mt-3 mb-0 d-none" role="status" aria-live="polite"></div>
                                     </div>
                                 </div>
                             </fieldset>
-                            <button type="submit" class="btn btn-primary w-100 botao-destaque mt-4">Criar meu perfil <svg class="icone ms-2" aria-hidden="true"><use href="assets/img/icones.svg#arrow-right"></use></svg></button>
-                            <p class="text-center cor-suave small mt-2"><svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#shield-halved"></use></svg> Ambiente seguro da vizinhança</p>
+                            <button type="submit" class="btn btn-primary w-100 botao-destaque mt-4">Cadastrar meus serviços <svg class="icone ms-2" aria-hidden="true"><use href="assets/img/icones.svg#arrow-right"></use></svg></button>
                         </div>
                     </div>
                 </form>

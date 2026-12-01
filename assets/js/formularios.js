@@ -133,6 +133,12 @@ formularios.forEach(function (formulario) {
     });
 });
 
+function mostrarErroCadastro(texto) {
+    mensagemCadastro.textContent = texto;
+    mensagemCadastro.classList.remove("d-none", "alert-success");
+    mensagemCadastro.classList.add("alert-danger");
+}
+
 if (formularioCadastro && mensagemCadastro) {
     formularioCadastro.addEventListener("submit", async function (evento) {
         evento.preventDefault();
@@ -150,7 +156,8 @@ if (formularioCadastro && mensagemCadastro) {
         var descricaoCadastro = formularioCadastro.querySelector('[name="descricao"]');
         var campoLogradouro = formularioCadastro.querySelector('[name="logradouro"]');
         var campoBairro = formularioCadastro.querySelector('[name="bairro"]');
-        var campoEstado = formularioCadastro.querySelector('[name="estado"]');
+        var estado = formularioCadastro.elements.estado.value;
+        var categoria = formularioCadastro.querySelector('input[name="categoria"]:checked').value;
         var endereco = campoLogradouro.value.trim();
 
         if (campoBairro.value.trim() !== "") {
@@ -161,37 +168,65 @@ if (formularioCadastro && mensagemCadastro) {
             endereco += campoBairro.value.trim();
         }
 
-        if (campoEstado.value.trim() !== "") {
+        if (estado !== "") {
             if (endereco !== "") {
                 endereco += ", ";
             }
 
-            endereco += campoEstado.value.trim();
+            endereco += estado;
         }
 
         // Cria o objeto com os dados preenchidos no formulário.
         var prestador = {
             nome: formularioCadastro.elements.nome.value.trim(),
-            categoriaId: formularioCadastro.querySelector('input[name="categoria"]:checked').value,
-            categoriaNome: formularioCadastro.querySelector('input[name="categoria"]:checked').value,
+            categoriaId: categoria,
+            categoriaNome: categoria,
             telefone: formularioCadastro.elements.telefone.value,
             cidade: formularioCadastro.elements.cidade.value.trim(),
+            estado: estado,
             cep: formularioCadastro.elements.cep.value,
             endereco: endereco,
             bairro: campoBairro.value.trim(),
             descricao: descricaoCadastro.value.trim(),
             foto: "assets/img/logo-64.webp",
-            distanciaKm: 5,
-            documentado: false,
-            emergencia: false,
-            avaliacao: 0
+            emergencia: formularioCadastro.elements.emergencia.checked
         };
 
         botaoCadastro.disabled = true;
+        mensagemCadastro.classList.add("d-none");
+
+        var urlPrestadores = "http://localhost:3000/prestadores";
+        var mensagemErro = "Não foi possível verificar cadastros existentes. Verifique se o JSON Server está ligado.";
 
         try {
-            // Envia os dados para a API fake.
-            var resposta = await fetch("http://localhost:3000/prestadores", {
+            var respostaConsulta = await fetch(urlPrestadores);
+
+            if (!respostaConsulta.ok) {
+                throw new Error("Falha ao consultar prestadores.");
+            }
+
+            var prestadores = await respostaConsulta.json();
+
+            if (!Array.isArray(prestadores)) {
+                throw new Error("Resposta inválida ao consultar prestadores.");
+            }
+
+            // Compara os telefones usando apenas os dígitos.
+            var telefone = prestador.telefone.replace(/\D/g, "");
+
+            for (var i = 0; i < prestadores.length; i++) {
+                var cadastrado = prestadores[i];
+                var telefoneCadastrado = String(cadastrado.telefone || "").replace(/\D/g, "");
+
+                if (telefoneCadastrado === telefone && cadastrado.categoriaId === prestador.categoriaId) {
+                    mostrarErroCadastro("Já existe um prestador cadastrado com este telefone e esta categoria.");
+                    return;
+                }
+            }
+
+            // Envia os dados após verificar se o cadastro já existe.
+            mensagemErro = "Não foi possível realizar o cadastro. Verifique se o servidor está ligado.";
+            var resposta = await fetch(urlPrestadores, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -209,9 +244,7 @@ if (formularioCadastro && mensagemCadastro) {
             formularioCadastro.reset();
             document.querySelector("#contagemCadastro").textContent = "0/160";
         } catch (erro) {
-            mensagemCadastro.textContent = "Não foi possível realizar o cadastro. Verifique se o servidor está ligado.";
-            mensagemCadastro.classList.remove("d-none", "alert-success");
-            mensagemCadastro.classList.add("alert-danger");
+            mostrarErroCadastro(mensagemErro);
         } finally {
             botaoCadastro.disabled = false;
         }

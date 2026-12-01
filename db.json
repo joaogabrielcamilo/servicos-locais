@@ -178,6 +178,21 @@
       "emergencia": false,
       "avaliacao": 0,
       "id": "58yfyHF"
+    },
+    {
+      "nome": "João Gabriel Camilo",
+      "categoriaId": "Jardineiro",
+      "categoriaNome": "Jardineiro",
+      "telefone": "(42) 99863-5360",
+      "cidade": "Guarapuava",
+      "estado": "PR",
+      "cep": "85060-560",
+      "endereco": "Rua das Goiabeiras, Conradinho, PR",
+      "bairro": "Conradinho",
+      "descricao": "dale dale",
+      "foto": "assets/img/logo-64.webp",
+      "emergencia": true,
+      "id": "w3N9hSX"
     }
   ]
 }
