@@ -13,7 +13,7 @@ function mostrarMensagemLista(texto, classe) {
     mensagemLista.classList.add(classe);
 }
 
-function criarCardPrestador(prestador) {
+function criarCardPrestador(prestador, aoAlterarFavorito) {
     var card = modeloPrestador.content.firstElementChild.cloneNode(true);
     var linkFoto = card.querySelector(".link-foto-prestador");
     var fonteFoto = card.querySelector(".foto-webp");
@@ -38,6 +38,17 @@ function criarCardPrestador(prestador) {
     categoria.textContent = prestador.categoriaNome || prestador.categoriaId || "Serviço local";
     local.textContent = prestador.bairro || prestador.cidade || "Local não informado";
     favorito.setAttribute("aria-label", "Marcar " + prestador.nome + " como favorito");
+
+    // O checkbox já usa o estilo de coração preenchido quando marcado.
+    favorito.checked = lerFavoritos().includes(String(prestador.id));
+
+    favorito.addEventListener("change", function () {
+        atualizarFavorito(prestador.id, favorito.checked);
+
+        if (aoAlterarFavorito) {
+            aoAlterarFavorito();
+        }
+    });
 
     return card;
 }
@@ -83,6 +94,13 @@ function filtrarPrestadores() {
 }
 
 async function carregarPrestadores() {
+    var idsFavoritos = lerFavoritos();
+
+    if (listaFavoritos && idsFavoritos.length === 0) {
+        exibirFavoritos();
+        return;
+    }
+
     try {
         // Busca os prestadores cadastrados na API fake.
         var resposta = await fetch("http://localhost:3000/prestadores");
@@ -93,48 +111,59 @@ async function carregarPrestadores() {
 
         prestadoresCadastrados = await resposta.json();
         apiDisponivel = true;
-        filtrarPrestadores();
+        if (listaFavoritos) {
+            exibirFavoritos();
+        } else {
+            filtrarPrestadores();
+        }
     } catch (erro) {
+        if (listaFavoritos) {
+            mostrarMensagemFavoritos("Não foi possível carregar os favoritos. Verifique se o JSON Server está ligado.", "alert-danger");
+            return;
+        }
+
         listaPrestadores.innerHTML = "";
         mostrarMensagemLista("Não foi possível carregar os prestadores. Verifique se o servidor está ligado.", "alert-danger");
     }
 }
 
-formularioBusca.addEventListener("submit", function (evento) {
-    evento.preventDefault();
-    filtrarPrestadores();
-});
-
-campoBusca.addEventListener("input", filtrarPrestadores);
-
-formularioFiltros.addEventListener("submit", function (evento) {
-    evento.preventDefault();
-    filtrarPrestadores();
-});
-
-formularioFiltros.addEventListener("reset", function () {
-    window.setTimeout(function () {
-        var filtrosRapidos = document.querySelectorAll(".filtro-chip");
-
-        filtrosRapidos.forEach(function (filtro, indice) {
-            filtro.classList.toggle("ativo", indice === 0);
-        });
-
-        filtrarPrestadores();
-    }, 0);
-});
-
-document.querySelectorAll(".filtro-chip").forEach(function (filtro) {
-    filtro.addEventListener("click", function () {
-        document.querySelector("#filtroCategoria").value = filtro.dataset.categoria;
-
-        document.querySelectorAll(".filtro-chip").forEach(function (outroFiltro) {
-            outroFiltro.classList.remove("ativo");
-        });
-
-        filtro.classList.add("ativo");
+if (listaPrestadores) {
+    formularioBusca.addEventListener("submit", function (evento) {
+        evento.preventDefault();
         filtrarPrestadores();
     });
-});
+
+    campoBusca.addEventListener("input", filtrarPrestadores);
+
+    formularioFiltros.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        filtrarPrestadores();
+    });
+
+    formularioFiltros.addEventListener("reset", function () {
+        window.setTimeout(function () {
+            var filtrosRapidos = document.querySelectorAll(".filtro-chip");
+
+            filtrosRapidos.forEach(function (filtro, indice) {
+                filtro.classList.toggle("ativo", indice === 0);
+            });
+
+            filtrarPrestadores();
+        }, 0);
+    });
+
+    document.querySelectorAll(".filtro-chip").forEach(function (filtro) {
+        filtro.addEventListener("click", function () {
+            document.querySelector("#filtroCategoria").value = filtro.dataset.categoria;
+
+            document.querySelectorAll(".filtro-chip").forEach(function (outroFiltro) {
+                outroFiltro.classList.remove("ativo");
+            });
+
+            filtro.classList.add("ativo");
+            filtrarPrestadores();
+        });
+    });
+}
 
 carregarPrestadores();
