@@ -30,12 +30,11 @@
                     <a href="index.html" class="link-topo"><svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#house"></use></svg> Início</a>
                     <a href="prestadores.html" class="link-topo ativo" aria-current="page"><svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#magnifying-glass"></use></svg> Buscar</a>
                     <a href="favoritos.html" class="link-topo"><svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#heart"></use></svg> Favoritos</a>
-                    <a href="perfil-cliente.html" class="link-topo"><svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#id-card"></use></svg> Perfil</a>
                 </div>
-                <button class="perfil-botao" type="button"
-                                data-bs-toggle="offcanvas" data-bs-target="#menuPerfil"
-                                aria-controls="menuPerfil" aria-label="Abrir menu do perfil">
-                    <svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#user"></use></svg>
+                <button class="menu-botao" type="button"
+                    data-bs-toggle="offcanvas" data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal" aria-label="Menu">
+                    <svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#menu"></use></svg>
                 </button>
             </nav>
         </header>
@@ -67,34 +66,15 @@
                                             <option value="Pintor">Pintor</option>
                                             <option value="Jardineiro">Jardineiro</option>
                                         </select>
-                                        <fieldset class="mb-3">
-                                            <legend class="form-label rotulo-campo">Distância</legend>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="radio" name="raio" id="raio2" value="2">
-                                                <label class="form-check-label" for="raio2">Até 2 km</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="radio" name="raio" id="raio5" value="5" checked>
-                                                <label class="form-check-label" for="raio5">Até 5 km</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="radio" name="raio" id="raio10" value="10">
-                                                <label class="form-check-label" for="raio10">Até 10 km</label>
-                                            </div>
-                                        </fieldset>
+                                        <label for="filtroCidade" class="form-label rotulo-campo">Cidade</label>
+                                        <input type="text" id="filtroCidade" name="cidade" class="form-control mb-3">
+                                        <label for="filtroBairro" class="form-label rotulo-campo">Bairro</label>
+                                        <input type="text" id="filtroBairro" name="bairro" class="form-control mb-3">
                                         <fieldset class="mb-4">
                                             <legend class="form-label rotulo-campo">Preferências</legend>
                                             <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="documentado" id="filtroDocumentado" value="sim">
-                                                <label class="form-check-label" for="filtroDocumentado">Somente documentados</label>
-                                            </div>
-                                            <div class="form-check">
                                                 <input class="form-check-input" type="checkbox" name="emergencia" id="filtroEmergencia" value="sim">
                                                 <label class="form-check-label" for="filtroEmergencia">Atende emergências</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="avaliacao" id="filtroAvaliacao" value="4.5">
-                                                <label class="form-check-label" for="filtroAvaliacao">Nota 4,5 ou mais</label>
                                             </div>
                                         </fieldset>
                                         <div class="d-grid gap-2">
@@ -108,18 +88,21 @@
                     </aside>
                     <div class="col-lg-8 col-xl-9">
                         <form class="mb-2" id="formBusca" role="search" action="prestadores.html" method="get">
-                            <label class="visually-hidden" for="campoBusca">Buscar prestador</label>
+                            <label class="visually-hidden" for="campoBusca">Buscar por nome, categoria, cidade ou bairro</label>
                             <div class="input-group busca-filtro">
                                 <span class="input-group-text"><svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#magnifying-glass"></use></svg></span>
-                                <input id="campoBusca" name="q" type="search" class="form-control" maxlength="100" placeholder="Nome, categoria ou bairro">
+                                <input id="campoBusca" name="q" type="search" class="form-control" maxlength="100" placeholder="Nome, categoria, cidade ou bairro">
                                 <button class="btn btn-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#filtros" aria-controls="filtros" aria-label="Abrir filtros"><svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#sliders"></use></svg></button>
                             </div>
                         </form>
                         <div class="d-flex gap-2 flex-wrap mb-3" aria-label="Filtros rápidos">
                             <button type="button" class="filtro-chip ativo" data-categoria="">Todos</button>
+                            <button type="button" class="filtro-chip" data-categoria="Pedreiro">Pedreiro</button>
                             <button type="button" class="filtro-chip" data-categoria="Eletricista">Eletricista</button>
                             <button type="button" class="filtro-chip" data-categoria="Encanador">Encanador</button>
+                            <button type="button" class="filtro-chip" data-categoria="Diarista">Diarista</button>
                             <button type="button" class="filtro-chip" data-categoria="Pintor">Pintor</button>
+                            <button type="button" class="filtro-chip" data-categoria="Jardineiro">Jardineiro</button>
                         </div>
                         <p class="visually-hidden" aria-live="polite" id="resultadoBusca"></p>
                         <div id="mensagemLista" class="alert alert-info d-none" role="status" aria-live="polite"></div>
@@ -171,26 +154,27 @@
                     <svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#heart"></use></svg>
                     <span>Favoritos</span>
                 </a>
-                <a href="perfil-cliente.html" class="atalho">
-                    <svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#id-card"></use></svg>
-                    <span>Perfil</span>
-                </a>
+                <button class="atalho border-0 bg-transparent p-0" type="button"
+                    data-bs-toggle="offcanvas" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal">
+                    <svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#menu"></use></svg>
+                    <span>Menu</span>
+                </button>
             </nav>
         </div>
 
 
-        <!-- Menu do perfil -->
+        <!-- Menu principal -->
 
-        <div class="offcanvas offcanvas-end" tabindex="-1" id="menuPerfil" aria-labelledby="tituloMenu">
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="menuPrincipal" aria-labelledby="tituloMenu">
             <div class="offcanvas-header">
-                <h2 class="offcanvas-title h5" id="tituloMenu">Minha conta</h2>
+                <h2 class="offcanvas-title h5" id="tituloMenu">Menu</h2>
                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
             </div>
-            <nav class="offcanvas-body d-flex flex-column gap-2" aria-label="Menu do perfil">
-                <a class="btn btn-light text-start" href="perfil-cliente.html">Perfil do cliente</a>
-                <a class="btn btn-light text-start" href="editar-perfil.html">Perfil do prestador</a>
-                <a class="btn btn-light text-start" href="cadastro.html">Sou prestador</a>
+            <nav class="offcanvas-body d-flex flex-column gap-2" aria-label="Menu principal">
+                <a class="btn btn-light text-start" href="index.html">Início</a>
+                <a class="btn btn-light text-start" href="prestadores.html" aria-current="page">Buscar profissionais</a>
                 <a class="btn btn-light text-start" href="favoritos.html">Meus favoritos</a>
+                <a class="btn btn-light text-start" href="cadastro.html">Sou prestador</a>
             </nav>
         </div>
 

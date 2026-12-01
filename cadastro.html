@@ -33,12 +33,11 @@
                     <a href="index.html" class="link-topo"><svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#house"></use></svg> Início</a>
                     <a href="prestadores.html" class="link-topo"><svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#magnifying-glass"></use></svg> Buscar</a>
                     <a href="favoritos.html" class="link-topo"><svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#heart"></use></svg> Favoritos</a>
-                    <a href="perfil-cliente.html" class="link-topo"><svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#id-card"></use></svg> Perfil</a>
                 </div>
-                <button class="perfil-botao" type="button"
-                                data-bs-toggle="offcanvas" data-bs-target="#menuPerfil"
-                                aria-controls="menuPerfil" aria-label="Abrir menu do perfil">
-                    <svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#user"></use></svg>
+                <button class="menu-botao" type="button"
+                    data-bs-toggle="offcanvas" data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal" aria-label="Menu">
+                    <svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#menu"></use></svg>
                 </button>
             </nav>
         </header>
@@ -172,26 +171,27 @@
                     <svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#heart"></use></svg>
                     <span>Favoritos</span>
                 </a>
-                <a href="perfil-cliente.html" class="atalho">
-                    <svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#id-card"></use></svg>
-                    <span>Perfil</span>
-                </a>
+                <button class="atalho border-0 bg-transparent p-0" type="button"
+                    data-bs-toggle="offcanvas" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal">
+                    <svg class="icone" aria-hidden="true"><use href="assets/img/icones.svg#menu"></use></svg>
+                    <span>Menu</span>
+                </button>
             </nav>
         </div>
 
 
-        <!-- Menu do perfil -->
+        <!-- Menu principal -->
 
-        <div class="offcanvas offcanvas-end" tabindex="-1" id="menuPerfil" aria-labelledby="tituloMenu">
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="menuPrincipal" aria-labelledby="tituloMenu">
             <div class="offcanvas-header">
-                <h2 class="offcanvas-title h5" id="tituloMenu">Minha conta</h2>
+                <h2 class="offcanvas-title h5" id="tituloMenu">Menu</h2>
                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
             </div>
-            <nav class="offcanvas-body d-flex flex-column gap-2" aria-label="Menu do perfil">
-                <a class="btn btn-light text-start" href="perfil-cliente.html">Perfil do cliente</a>
-                <a class="btn btn-light text-start" href="editar-perfil.html">Perfil do prestador</a>
-                <a class="btn btn-light text-start" href="cadastro.html">Sou prestador</a>
+            <nav class="offcanvas-body d-flex flex-column gap-2" aria-label="Menu principal">
+                <a class="btn btn-light text-start" href="index.html">Início</a>
+                <a class="btn btn-light text-start" href="prestadores.html">Buscar profissionais</a>
                 <a class="btn btn-light text-start" href="favoritos.html">Meus favoritos</a>
+                <a class="btn btn-light text-start" href="cadastro.html" aria-current="page">Sou prestador</a>
             </nav>
         </div>
 

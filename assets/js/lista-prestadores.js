@@ -3,6 +3,11 @@ var mensagemLista = document.querySelector("#mensagemLista");
 var formularioFiltros = document.querySelector("#formFiltros");
 var formularioBusca = document.querySelector("#formBusca");
 var campoBusca = document.querySelector("#campoBusca");
+var filtroCategoria = document.querySelector("#filtroCategoria");
+var filtroCidade = document.querySelector("#filtroCidade");
+var filtroBairro = document.querySelector("#filtroBairro");
+var filtroEmergencia = document.querySelector("#filtroEmergencia");
+var filtrosRapidos = document.querySelectorAll("[data-categoria]");
 var modeloPrestador = document.querySelector("#modeloPrestador");
 var prestadoresCadastrados = [];
 var apiDisponivel = false;
@@ -23,6 +28,8 @@ function criarCardPrestador(prestador, aoAlterarFavorito) {
     var local = card.querySelector(".local-prestador");
     var favorito = card.querySelector(".favorito-prestador");
     var caminhoFoto = prestador.foto || "assets/img/logo-64.webp";
+    var bairro = (prestador.bairro || "").trim();
+    var cidade = (prestador.cidade || "").trim();
 
     linkFoto.setAttribute("aria-label", "Ver perfil de " + prestador.nome);
     fonteFoto.srcset = caminhoFoto;
@@ -36,7 +43,13 @@ function criarCardPrestador(prestador, aoAlterarFavorito) {
     foto.alt = "Foto de " + prestador.nome;
     nome.textContent = prestador.nome || "Prestador";
     categoria.textContent = prestador.categoriaNome || prestador.categoriaId || "Serviço local";
-    local.textContent = prestador.bairro || prestador.cidade || "Local não informado";
+
+    if (bairro && cidade) {
+        local.textContent = bairro + ", " + cidade;
+    } else {
+        local.textContent = bairro || cidade || "Local não informado.";
+    }
+
     favorito.setAttribute("aria-label", "Marcar " + prestador.nome + " como favorito");
 
     // O checkbox já usa o estilo de coração preenchido quando marcado.
@@ -59,26 +72,27 @@ function filtrarPrestadores() {
     }
 
     var textoBusca = campoBusca.value.trim().toLocaleLowerCase("pt-BR");
-    var categoriaSelecionada = document.querySelector("#filtroCategoria").value.toLocaleLowerCase("pt-BR");
-    var raioSelecionado = formularioFiltros.querySelector('input[name="raio"]:checked').value;
-    var somenteDocumentados = document.querySelector("#filtroDocumentado").checked;
-    var atendeEmergencias = document.querySelector("#filtroEmergencia").checked;
-    var notaMinima = document.querySelector("#filtroAvaliacao").checked;
+    var categoriaSelecionada = filtroCategoria.value;
+    var cidadeSelecionada = filtroCidade.value.trim().toLocaleLowerCase("pt-BR");
+    var bairroSelecionado = filtroBairro.value.trim().toLocaleLowerCase("pt-BR");
+    var atendeEmergencias = filtroEmergencia.checked;
     var quantidadeExibida = 0;
 
     listaPrestadores.innerHTML = "";
 
     for (var i = 0; i < prestadoresCadastrados.length; i++) {
         var prestador = prestadoresCadastrados[i];
-        var textoPrestador = (prestador.nome + " " + prestador.categoriaId + " " + prestador.categoriaNome + " " + prestador.bairro + " " + prestador.cidade + " " + prestador.endereco).toLocaleLowerCase("pt-BR");
-        var correspondeBusca = textoPrestador.includes(textoBusca);
-        var correspondeCategoria = categoriaSelecionada === "" || prestador.categoriaId.toLocaleLowerCase("pt-BR") === categoriaSelecionada;
-        var correspondeRaio = Number(prestador.distanciaKm) <= Number(raioSelecionado);
-        var correspondeDocumentacao = !somenteDocumentados || prestador.documentado === true;
-        var correspondeEmergencia = !atendeEmergencias || prestador.emergencia === true;
-        var correspondeAvaliacao = !notaMinima || Number(prestador.avaliacao) >= 4.5;
+        var cidade = (prestador.cidade || "").toLocaleLowerCase("pt-BR");
+        var bairro = (prestador.bairro || "").toLocaleLowerCase("pt-BR");
+        var textoPrestador = [prestador.nome, prestador.categoriaId, prestador.categoriaNome, cidade, bairro].join(" ").toLocaleLowerCase("pt-BR");
 
-        if (correspondeBusca && correspondeCategoria && correspondeRaio && correspondeDocumentacao && correspondeEmergencia && correspondeAvaliacao) {
+        var correspondeBusca = textoPrestador.includes(textoBusca);
+        var correspondeCategoria = categoriaSelecionada === "" || prestador.categoriaId === categoriaSelecionada;
+        var correspondeCidade = cidade.includes(cidadeSelecionada);
+        var correspondeBairro = bairro.includes(bairroSelecionado);
+        var correspondeEmergencia = !atendeEmergencias || prestador.emergencia === true;
+
+        if (correspondeBusca && correspondeCategoria && correspondeCidade && correspondeBairro && correspondeEmergencia) {
             listaPrestadores.appendChild(criarCardPrestador(prestador));
             quantidadeExibida++;
         }
@@ -127,7 +141,25 @@ async function carregarPrestadores() {
     }
 }
 
+function destacarCategoria() {
+    filtrosRapidos.forEach(function (filtro) {
+        filtro.classList.toggle("ativo", filtro.dataset.categoria === filtroCategoria.value);
+    });
+}
+
 if (listaPrestadores) {
+    // Aproveita os parâmetros enviados pela página inicial.
+    var parametros = new URLSearchParams(window.location.search);
+    campoBusca.value = (parametros.get("q") || "").trim();
+    filtroCategoria.value = parametros.get("categoria") || "";
+
+    if (filtroCategoria.selectedIndex === -1) {
+        filtroCategoria.value = "";
+    }
+
+    destacarCategoria();
+    filtroCategoria.addEventListener("change", destacarCategoria);
+
     formularioBusca.addEventListener("submit", function (evento) {
         evento.preventDefault();
         filtrarPrestadores();
@@ -141,26 +173,25 @@ if (listaPrestadores) {
     });
 
     formularioFiltros.addEventListener("reset", function () {
+        campoBusca.value = "";
+
+        // Limpa os parâmetros sem recarregar a página.
+        var endereco = new URL(window.location.href);
+        endereco.searchParams.delete("q");
+        endereco.searchParams.delete("categoria");
+        window.history.replaceState(null, "", endereco);
+
+        // Espera o formulário restaurar os valores iniciais.
         window.setTimeout(function () {
-            var filtrosRapidos = document.querySelectorAll(".filtro-chip");
-
-            filtrosRapidos.forEach(function (filtro, indice) {
-                filtro.classList.toggle("ativo", indice === 0);
-            });
-
+            destacarCategoria();
             filtrarPrestadores();
         }, 0);
     });
 
-    document.querySelectorAll(".filtro-chip").forEach(function (filtro) {
+    filtrosRapidos.forEach(function (filtro) {
         filtro.addEventListener("click", function () {
-            document.querySelector("#filtroCategoria").value = filtro.dataset.categoria;
-
-            document.querySelectorAll(".filtro-chip").forEach(function (outroFiltro) {
-                outroFiltro.classList.remove("ativo");
-            });
-
-            filtro.classList.add("ativo");
+            filtroCategoria.value = filtro.dataset.categoria;
+            destacarCategoria();
             filtrarPrestadores();
         });
     });
