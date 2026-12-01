@@ -5,7 +5,9 @@ var mensagemCadastro = document.querySelector("#mensagemCadastro");
 function definirMensagemDeErro(campo) {
     var mensagem = "";
 
-    if (campo.validity.valueMissing) {
+    if (campo.validity.customError) {
+        mensagem = campo.validationMessage;
+    } else if (campo.validity.valueMissing) {
         if (campo.name === "categoria") {
             mensagem = "Selecione uma categoria.";
         } else if (campo.id === "nomeCadastro" || campo.id === "nomeEdicao" || campo.id === "nomeCliente") {
@@ -132,14 +134,86 @@ formularios.forEach(function (formulario) {
 });
 
 if (formularioCadastro && mensagemCadastro) {
-    formularioCadastro.addEventListener("submit", function (evento) {
+    formularioCadastro.addEventListener("submit", async function (evento) {
         evento.preventDefault();
+        var botaoCadastro = formularioCadastro.querySelector('button[type="submit"]');
+
+        if (botaoCadastro.disabled) {
+            return;
+        }
 
         if (!formularioCadastro.checkValidity()) {
             formularioCadastro.reportValidity();
             return;
         }
 
-        mensagemCadastro.classList.remove("d-none");
+        var descricaoCadastro = formularioCadastro.querySelector('[name="descricao"]');
+        var campoLogradouro = formularioCadastro.querySelector('[name="logradouro"]');
+        var campoBairro = formularioCadastro.querySelector('[name="bairro"]');
+        var campoEstado = formularioCadastro.querySelector('[name="estado"]');
+        var endereco = campoLogradouro.value.trim();
+
+        if (campoBairro.value.trim() !== "") {
+            if (endereco !== "") {
+                endereco += ", ";
+            }
+
+            endereco += campoBairro.value.trim();
+        }
+
+        if (campoEstado.value.trim() !== "") {
+            if (endereco !== "") {
+                endereco += ", ";
+            }
+
+            endereco += campoEstado.value.trim();
+        }
+
+        // Cria o objeto com os dados preenchidos no formulário.
+        var prestador = {
+            nome: formularioCadastro.elements.nome.value.trim(),
+            categoriaId: formularioCadastro.querySelector('input[name="categoria"]:checked').value,
+            categoriaNome: formularioCadastro.querySelector('input[name="categoria"]:checked').value,
+            telefone: formularioCadastro.elements.telefone.value,
+            cidade: formularioCadastro.elements.cidade.value.trim(),
+            cep: formularioCadastro.elements.cep.value,
+            endereco: endereco,
+            bairro: campoBairro.value.trim(),
+            descricao: descricaoCadastro.value.trim(),
+            foto: "assets/img/logo-64.webp",
+            distanciaKm: 5,
+            documentado: false,
+            emergencia: false,
+            avaliacao: 0
+        };
+
+        botaoCadastro.disabled = true;
+
+        try {
+            // Envia os dados para a API fake.
+            var resposta = await fetch("http://localhost:3000/prestadores", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(prestador)
+            });
+
+            if (!resposta.ok) {
+                throw new Error("Falha ao cadastrar prestador.");
+            }
+
+            mensagemCadastro.textContent = "Prestador cadastrado com sucesso!";
+            mensagemCadastro.classList.remove("d-none", "alert-danger");
+            mensagemCadastro.classList.add("alert-success");
+            formularioCadastro.reset();
+            document.querySelector("#contagemCadastro").textContent = "0/160";
+        } catch (erro) {
+            mensagemCadastro.textContent = "Não foi possível realizar o cadastro. Verifique se o servidor está ligado.";
+            mensagemCadastro.classList.remove("d-none", "alert-success");
+            mensagemCadastro.classList.add("alert-danger");
+        } finally {
+            botaoCadastro.disabled = false;
+        }
     });
 }

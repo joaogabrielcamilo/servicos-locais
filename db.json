@@ -1,0 +1,166 @@
+{
+  "categorias": [
+    {
+      "id": "Pedreiro",
+      "nome": "Pedreiro"
+    },
+    {
+      "id": "Eletricista",
+      "nome": "Eletricista"
+    },
+    {
+      "id": "Encanador",
+      "nome": "Encanador"
+    },
+    {
+      "id": "Diarista",
+      "nome": "Diarista"
+    },
+    {
+      "id": "Pintor",
+      "nome": "Pintor"
+    },
+    {
+      "id": "Jardineiro",
+      "nome": "Jardineiro"
+    }
+  ],
+  "prestadores": [
+    {
+      "id": "1",
+      "nome": "Carlos Silva",
+      "categoriaId": "Eletricista",
+      "telefone": "(11) 99999-1001",
+      "cidade": "São Paulo",
+      "cep": "01415-000",
+      "endereco": "Rua Haddock Lobo, Jardins, SP",
+      "bairro": "Jardins",
+      "descricao": "Instalações e reparos elétricos residenciais.",
+      "foto": "assets/img/carlos.webp",
+      "distanciaKm": 2,
+      "documentado": true,
+      "emergencia": true,
+      "avaliacao": 4.8,
+      "categoriaNome": "Eletricista Residencial"
+    },
+    {
+      "id": "2",
+      "nome": "Mariana Santos",
+      "categoriaId": "Eletricista",
+      "telefone": "(11) 98888-2002",
+      "cidade": "São Paulo",
+      "cep": "04038-001",
+      "endereco": "Rua Domingos de Morais, Vila Mariana, SP",
+      "bairro": "Vila Mariana",
+      "descricao": "Serviços elétricos e manutenção residencial.",
+      "foto": "assets/img/mariana.webp",
+      "distanciaKm": 5,
+      "documentado": true,
+      "emergencia": false,
+      "avaliacao": 4.7,
+      "categoriaNome": "Eletricista"
+    },
+    {
+      "id": "3",
+      "nome": "Roberto Ferreira",
+      "categoriaId": "Eletricista",
+      "telefone": "(11) 97777-3003",
+      "cidade": "São Paulo",
+      "cep": "05422-000",
+      "endereco": "Rua dos Pinheiros, Pinheiros, SP",
+      "bairro": "Pinheiros",
+      "descricao": "Eletricista residencial e comercial.",
+      "foto": "assets/img/roberto.webp",
+      "distanciaKm": 8,
+      "documentado": false,
+      "emergencia": true,
+      "avaliacao": 4.3,
+      "categoriaNome": "Eletricista"
+    },
+    {
+      "id": "4",
+      "nome": "Ana Paula Lima",
+      "categoriaId": "Eletricista",
+      "telefone": "(11) 96666-4004",
+      "cidade": "São Paulo",
+      "cep": "05014-000",
+      "endereco": "Rua Cayowaá, Perdizes, SP",
+      "bairro": "Perdizes",
+      "descricao": "Instalações elétricas e pequenos reparos.",
+      "foto": "assets/img/ana.webp",
+      "distanciaKm": 4,
+      "documentado": true,
+      "emergencia": true,
+      "avaliacao": 4.9,
+      "categoriaNome": "Eletricista"
+    },
+    {
+      "id": "5",
+      "nome": "Carlos Eduardo Mendes",
+      "categoriaId": "Eletricista",
+      "telefone": "(11) 95555-5005",
+      "cidade": "São Paulo",
+      "cep": "05422-000",
+      "endereco": "Rua dos Pinheiros, Pinheiros, SP",
+      "bairro": "Pinheiros",
+      "descricao": "Manutenção elétrica residencial.",
+      "foto": "assets/img/carlos-eduardo.webp",
+      "distanciaKm": 3,
+      "documentado": false,
+      "emergencia": false,
+      "avaliacao": 4.4,
+      "categoriaNome": "Eletricista Residencial"
+    },
+    {
+      "id": "6",
+      "nome": "Renata Vasconcellos",
+      "categoriaId": "Encanador",
+      "telefone": "(11) 94444-6006",
+      "cidade": "São Paulo",
+      "cep": "05435-000",
+      "endereco": "Rua Harmonia, Vila Madalena, SP",
+      "bairro": "Vila Madalena",
+      "descricao": "Encanamento e caça-vazamento.",
+      "foto": "assets/img/renata.webp",
+      "distanciaKm": 5,
+      "documentado": true,
+      "emergencia": true,
+      "avaliacao": 4.8,
+      "categoriaNome": "Encanamento & Caça-Vazamento"
+    },
+    {
+      "id": "7",
+      "nome": "Marcos Silveira",
+      "categoriaId": "Pintor",
+      "telefone": "(11) 93333-7007",
+      "cidade": "São Paulo",
+      "cep": "01415-000",
+      "endereco": "Alameda Santos, Jardins, SP",
+      "bairro": "Jardins",
+      "descricao": "Pintura residencial e aplicação de texturas.",
+      "foto": "assets/img/marcos.webp",
+      "distanciaKm": 10,
+      "documentado": true,
+      "emergencia": false,
+      "avaliacao": 4.6,
+      "categoriaNome": "Pintura & Texturas"
+    },
+    {
+      "nome": "João Gabriel Camilo",
+      "categoriaId": "Eletricista",
+      "categoriaNome": "Eletricista",
+      "telefone": "(42) 99863-5360",
+      "cidade": "Guarapuava",
+      "cep": "85060-560",
+      "endereco": "Rua das Goiabeiras, Conradinho, PR",
+      "bairro": "Conradinho",
+      "descricao": "dale dale",
+      "foto": "assets/img/logo-64.webp",
+      "distanciaKm": 5,
+      "documentado": false,
+      "emergencia": false,
+      "avaliacao": 0,
+      "id": "jrZb-_P"
+    }
+  ]
+}

@@ -116,7 +116,25 @@
                                         <textarea id="descricaoCadastro" name="descricao" class="form-control mb-2" rows="3" maxlength="160" placeholder="Breve resumo dos seus serviços..." required></textarea>
                                         <label for="cepCadastro" class="form-label mt-3">CEP de atendimento</label>
                                         <input id="cepCadastro" name="cep" class="form-control cep-br" type="text" inputmode="numeric" placeholder="00000-000" pattern="\d{5}-?\d{3}" minlength="8" maxlength="9" required>
-                                        <div class="alert alert-light aviso-cadastro mt-2 mb-0" role="status">O endereço será preenchido em uma etapa futura.</div>
+                                        <div class="row g-3 mt-0">
+                                            <div class="col-12">
+                                                <label for="logradouroCadastro" class="form-label">Logradouro</label>
+                                                <input id="logradouroCadastro" name="logradouro" class="form-control" type="text">
+                                            </div>
+                                            <div class="col-12 col-md-6">
+                                                <label for="bairroCadastro" class="form-label">Bairro</label>
+                                                <input id="bairroCadastro" name="bairro" class="form-control" type="text">
+                                            </div>
+                                            <div class="col-8 col-md-4">
+                                                <label for="cidadeCadastro" class="form-label">Cidade</label>
+                                                <input id="cidadeCadastro" name="cidade" class="form-control" type="text" required>
+                                            </div>
+                                            <div class="col-4 col-md-2">
+                                                <label for="estadoCadastro" class="form-label">Estado</label>
+                                                <input id="estadoCadastro" name="estado" class="form-control" type="text" maxlength="2" required>
+                                            </div>
+                                        </div>
+                                        <div id="mensagemViaCep" class="alert mt-3 mb-0 d-none" role="status" aria-live="polite"></div>
                                         <div id="mensagemCadastro" class="alert alert-success mt-3 mb-0 d-none" role="status" aria-live="polite">Dados validados com sucesso. O cadastro ainda não foi enviado.</div>
                                     </div>
                                 </div>
@@ -182,5 +200,6 @@
         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/jquery-mask-plugin@1.14.16/dist/jquery.mask.min.js"></script>
         <script src="assets/js/formularios.js"></script>
+        <script src="assets/js/viacep.js"></script>
     </body>
 </html>
