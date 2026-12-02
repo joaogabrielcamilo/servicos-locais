@@ -66,6 +66,7 @@ Profissional que cadastra suas informações e serviços para aparecer nas busca
 ## Regras de Negócio
 
 - O cadastro exige nome, telefone com DDD, categoria principal, descrição, CEP, cidade e UF. Logradouro, bairro e a opção de emergência são opcionais.
+- Nome, cidade e descrição precisam conter letras. O nome aceita números em nomes de empresas. O telefone exige um DDD brasileiro válido e rejeita números formados apenas por zeros após o DDD. Se preenchidos, bairro e logradouro precisam conter letras ou números e não aceitam marcações HTML.
 - O CEP é consultado ao sair do campo. Para um CEP que já foi consultado com sucesso, o formulário preserva as correções manuais no endereço até que o CEP seja alterado.
 - O formulário consulta a lista de prestadores antes de gravar. Quando o telefone, comparado apenas pelos dígitos, já existe na mesma categoria, o envio é bloqueado. Essa verificação é demonstrativa, feita no frontend, e não garante unicidade em envios simultâneos.
 - Os detalhes mostram o bairro, a cidade, a UF e o telefone quando disponíveis. CEP e endereço completo ficam fora da página pública.

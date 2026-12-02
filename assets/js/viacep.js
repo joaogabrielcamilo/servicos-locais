@@ -9,6 +9,14 @@ var cepAnterior = campoCep.value.replace(/\D/g, "");
 var ultimoCepConsultado = "";
 var versaoConsultaCep = 0;
 var mensagemCepInexistente = "CEP não encontrado. Confira o número informado.";
+var mensagemConsultaCep = "Aguarde a consulta do CEP.";
+
+function limparValidacaoEndereco() {
+    [campoLogradouro, campoBairro, campoCidade, campoEstado].forEach(function (campo) {
+        campo.setCustomValidity("");
+        campo.classList.remove("is-invalid");
+    });
+}
 
 function limparEndereco() {
     campoLogradouro.value = "";
@@ -33,6 +41,10 @@ campoCep.addEventListener("input", function () {
     var cepAtual = campoCep.value.replace(/\D/g, "");
 
     if (cepAtual === cepAnterior) {
+        if (campoCep.validationMessage !== mensagemConsultaCep && campoCep.validationMessage !== mensagemCepInexistente) {
+            campoCep.setCustomValidity("");
+            campoCep.classList.remove("is-invalid");
+        }
         return;
     }
 
@@ -42,11 +54,8 @@ campoCep.addEventListener("input", function () {
     limparEndereco();
     esconderMensagemViaCep();
     campoCep.setCustomValidity("");
-    campoCidade.setCustomValidity("");
-    campoEstado.setCustomValidity("");
     campoCep.classList.remove("is-invalid");
-    campoCidade.classList.remove("is-invalid");
-    campoEstado.classList.remove("is-invalid");
+    limparValidacaoEndereco();
 });
 
 // Consulta o endereço quando o usuário sai do campo CEP.
@@ -76,7 +85,7 @@ campoCep.addEventListener("blur", async function () {
 
     esconderMensagemViaCep();
     mensagemSucessoCadastro.classList.add("d-none");
-    campoCep.setCustomValidity("Aguarde a consulta do CEP.");
+    campoCep.setCustomValidity(mensagemConsultaCep);
     var consultaAtual = ++versaoConsultaCep;
 
     try {
@@ -109,11 +118,8 @@ campoCep.addEventListener("blur", async function () {
 
         // Preenche os campos com os dados recebidos.
         campoCep.setCustomValidity("");
-        campoCidade.setCustomValidity("");
-        campoEstado.setCustomValidity("");
         campoCep.classList.remove("is-invalid");
-        campoCidade.classList.remove("is-invalid");
-        campoEstado.classList.remove("is-invalid");
+        limparValidacaoEndereco();
         campoLogradouro.value = endereco.logradouro || "";
         campoBairro.value = endereco.bairro || "";
         campoCidade.value = endereco.localidade || "";

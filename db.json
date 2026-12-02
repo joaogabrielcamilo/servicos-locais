@@ -130,6 +130,21 @@
       "descricao": "Cadastro demonstrativo. Exemplo de preparação e pintura de paredes e tetos.",
       "foto": "assets/img/logo-64.webp",
       "emergencia": false
+    },
+    {
+      "nome": "544554l",
+      "categoriaId": "Pedreiro",
+      "categoriaNome": "Pedreiro",
+      "telefone": "(45) 5455-4554",
+      "cidade": "Guarapuava",
+      "estado": "PR",
+      "cep": "85060-000",
+      "endereco": "Rua Vereador Olinto Rosa Pimentel, São Cristóvão, PR",
+      "bairro": "São Cristóvão",
+      "descricao": "654re654g65er465465re4g4re98g4er",
+      "foto": "assets/img/logo-64.webp",
+      "emergencia": false,
+      "id": "sNwqbXE"
     }
   ]
 }

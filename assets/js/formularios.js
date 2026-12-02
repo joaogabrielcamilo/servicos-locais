@@ -109,8 +109,10 @@ formularios.forEach(function (formulario) {
         });
 
         campo.addEventListener("input", function () {
-            campo.setCustomValidity("");
-            campo.classList.remove("is-invalid");
+            if (campo.id !== "cepCadastro") {
+                campo.setCustomValidity("");
+                campo.classList.remove("is-invalid");
+            }
 
             if (campo.name === "categoria") {
                 var categorias = formulario.querySelectorAll('input[name="categoria"]');
@@ -127,8 +129,10 @@ formularios.forEach(function (formulario) {
         });
 
         campo.addEventListener("change", function () {
-            campo.setCustomValidity("");
-            campo.classList.remove("is-invalid");
+            if (campo.id !== "cepCadastro") {
+                campo.setCustomValidity("");
+                campo.classList.remove("is-invalid");
+            }
         });
     });
 });
@@ -137,6 +141,48 @@ function mostrarErroCadastro(texto) {
     mensagemCadastro.textContent = texto;
     mensagemCadastro.classList.remove("d-none", "alert-success");
     mensagemCadastro.classList.add("alert-danger");
+}
+
+// Códigos de área brasileiros, agrupados por dezena.
+var dddsValidos = (
+    "11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 " +
+    "41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 " +
+    "71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99"
+).split(" ");
+
+function validarCamposCadastro(campos, telefone) {
+    var letra = /\p{L}/u;
+    var nome = campos.nome.value.trim();
+    var cidade = campos.cidade.value.trim();
+    var descricao = campos.descricao.value.trim();
+
+    if (nome.length < campos.nome.minLength) {
+        definirMensagemDeErro(campos.nome, nome === "", true);
+    } else if (!letra.test(nome) || !/^[\p{L}\p{M}0-9 .&'’-]+$/u.test(nome)) {
+        campos.nome.setCustomValidity("Informe um nome com pelo menos uma letra e use apenas caracteres próprios de nomes.");
+    }
+
+    if (!dddsValidos.includes(telefone.slice(0, 2))) {
+        campos.telefone.setCustomValidity("Informe um DDD brasileiro válido.");
+    } else if (/^0+$/.test(telefone.slice(2))) {
+        campos.telefone.setCustomValidity("O número após o DDD não pode conter apenas zeros.");
+    }
+
+    if (!letra.test(cidade) || !/^[\p{L}\p{M} '’-]+$/u.test(cidade)) {
+        campos.cidade.setCustomValidity("Informe o nome da cidade com letras, espaços, hífens ou apóstrofos.");
+    }
+
+    if (!letra.test(descricao)) {
+        campos.descricao.setCustomValidity("Descreva o serviço usando pelo menos uma letra.");
+    }
+
+    [campos.bairro, campos.logradouro].forEach(function (campo) {
+        var texto = campo.value.trim();
+
+        if (texto !== "" && (/[<>]/.test(texto) || !/[\p{L}\p{N}]/u.test(texto))) {
+            campo.setCustomValidity("Use letras ou números neste campo e remova as marcações HTML.");
+        }
+    });
 }
 
 if (formularioCadastro && mensagemCadastro) {
@@ -148,19 +194,8 @@ if (formularioCadastro && mensagemCadastro) {
             return;
         }
 
-        // Verifica os campos com o mesmo texto que será enviado no cadastro.
-        var campoNome = formularioCadastro.elements.nome;
-        var camposTexto = [campoNome, formularioCadastro.elements.cidade, formularioCadastro.elements.descricao];
-
-        camposTexto.forEach(function (campo) {
-            var texto = campo.value.trim();
-            var conteudoVazio = texto === "";
-            var conteudoCurto = campo === campoNome && texto.length < campo.minLength;
-
-            if (conteudoVazio || conteudoCurto) {
-                definirMensagemDeErro(campo, conteudoVazio, conteudoCurto);
-            }
-        });
+        var telefone = formularioCadastro.elements.telefone.value.replace(/\D/g, "");
+        validarCamposCadastro(formularioCadastro.elements, telefone);
 
         if (!formularioCadastro.checkValidity()) {
             formularioCadastro.reportValidity();
@@ -226,8 +261,6 @@ if (formularioCadastro && mensagemCadastro) {
             }
 
             // Compara os telefones usando apenas os dígitos.
-            var telefone = prestador.telefone.replace(/\D/g, "");
-
             for (var i = 0; i < prestadores.length; i++) {
                 var cadastrado = prestadores[i];
                 var telefoneCadastrado = String(cadastrado.telefone || "").replace(/\D/g, "");
