@@ -6,56 +6,49 @@
 
 ## Descrição do Projeto
 
-O **Serviços Locais** é uma plataforma web que conecta pessoas a prestadores de serviços da própria região, como pedreiros, eletricistas, encanadores, diaristas, pintores e jardineiros.
+O **Serviços Locais** é um catálogo público que ajuda moradores a encontrar pedreiros, eletricistas, encanadores, diaristas, pintores e jardineiros. Os visitantes podem pesquisar, combinar filtros, consultar detalhes e salvar favoritos no navegador. Os profissionais podem cadastrar seus serviços para aparecer nas buscas. O acesso ao catálogo é livre e a aplicação não possui contas de usuários.
 
-O usuário poderá pesquisar prestadores por categoria e cidade/bairro, visualizar seus dados e salvar favoritos. Prestadores também poderão se cadastrar para aparecer nas buscas.
+## Documentação do Projeto
+
+- [PRD](docs/prd.md) — objetivo, público-alvo, escopo, histórias de usuário e critérios de aceitação.
+- [Arquitetura e especificação técnica](docs/architecture.md) — Design System, organização dos arquivos, modelo de dados, dicionário e rotas da API.
 
 ## Prototipação (Stitch)
 
-Protótipo desenvolvido no Google Stitch:
-
-https://stitch.withgoogle.com/projects/7924047218329153293
+[Protótipo desenvolvido no Google Stitch](https://stitch.withgoogle.com/projects/7924047218329153293)
 
 ## Design System
 
-O projeto utiliza como base visual:
-
-- Cor primária: `#E05A2B`
-- Cor secundária: `#133842`
-- Cor terciária: `#E2E8F0`
-- Cor neutra: `#0F172A`
-- Tipografia: Plus Jakarta Sans
+O [CSS do projeto](assets/css/style.css) usa laranja `#a83301` nos botões de destaque, azul `#41636e` nos elementos secundários, fundo `#faf8ff` e texto `#131b2e`. A tipografia é **Plus Jakarta Sans**, com tamanhos fluidos para o texto base e os principais títulos. Cards, formulários e navegação usam a mesma escala visual nas cinco páginas. A [descrição dos tokens e dos componentes](docs/architecture.md#design-system) reúne as evidências do ID 06.
 
 ## Framework CSS
 
 **Bootstrap 5.3.8**
 
-Escolhi o Bootstrap porque possui um sistema de grid responsivo fácil de usar e vários componentes prontos que serão úteis no projeto, como navbar, cards, formulários e modal.
-
-Além disso, os componentes interativos possuem JavaScript próprio e não dependem de jQuery. O projeto também possui boa documentação, manutenção ativa e licença MIT.
+O projeto usa o grid responsivo, as classes de espaçamento e componentes como navbar, cards, botões, formulários, badges e alertas. O bundle JavaScript do Bootstrap controla o menu e o painel de filtros no celular.
 
 ## API Pública
 
-**ViaCEP**
-
-A ViaCEP será utilizada no cadastro de prestadores para preencher automaticamente informações de endereço a partir do CEP.
-
-Ela foi escolhida porque é simples de utilizar, não exige chave de acesso e ajuda a manter os dados de cidade e bairro padronizados, o que também facilita os filtros da aplicação.
+O ViaCEP consulta o CEP informado no cadastro e preenche logradouro, bairro, cidade e UF quando esses dados estão disponíveis. Se o serviço falhar, o formulário permite preencher o endereço manualmente.
 
 ## Tecnologias e Dependências
 
-- Bootstrap 5.3.8
-- Vanilla JavaScript (ES6+)
-- Fetch API / async-await
-- ViaCEP
-- JSON Server
-- localStorage
+- **Frontend:** HTML5, CSS, Bootstrap 5.3.8 e JavaScript com Fetch API e `async/await`.
+- **Formulários:** jQuery 3.7.1 para o contador de caracteres e jQuery Mask Plugin 1.14.16 para telefone e CEP.
+- **Dados:** Node.js e npm para executar o JSON Server 0.17.4, ViaCEP para consultar endereços e Web Storage (`localStorage`) para os favoritos.
+- **Versionamento:** Git e GitHub.
+
+Bootstrap, jQuery e jQuery Mask Plugin são carregados por CDN nas páginas que os utilizam. `uuid` e `gh-pages` estão declarados no [manifesto npm](package.json) e não são usados pelo fluxo atual da aplicação. A folha de estilos é escrita em CSS.
 
 ## Link para o site em produção
 
-Em andamento.
+Publicação no GitHub Pages pendente. O endereço definitivo será inserido após a publicação.
+
+O GitHub Pages hospedará o frontend. O JSON Server continuará em `http://localhost:3000`, no computador de quem acessa a aplicação. Sem o servidor local, as telas que precisam consultar ou gravar dados da API exibem mensagens de erro.
 
 ## Checklist de Funcionalidades
+
+A lista original do planejamento foi preservada. Para o escopo efetivamente entregue, consulte a [descrição do projeto](#descrição-do-projeto), as [telas da aplicação](#telas-da-aplicação) e o [escopo do PRD](docs/prd.md#escopo).
 
 - [ ] Página de busca/listagem de prestadores
 - [ ] Filtro por categoria
@@ -72,11 +65,50 @@ Em andamento.
 
 ## Instruções de Execução
 
-Em andamento.
+1. Instale o Git, o Node.js com npm e o Visual Studio Code com a extensão **Live Server**.
+2. No terminal, clone o repositório.
+
+    ```sh
+    git clone https://github.com/joaogabrielcamilo/servicos-locais.git
+    ```
+
+3. Entre na pasta do projeto.
+
+    ```sh
+    cd servicos-locais
+    ```
+
+4. Instale as dependências na raiz, onde estão `package.json` e `db.json`.
+
+    ```sh
+    npm install
+    ```
+
+5. Inicie o JSON Server e mantenha esse terminal aberto durante o uso da API.
+
+    ```sh
+    npm run server
+    ```
+
+    O script usa o arquivo `db.json` e disponibiliza a lista em `http://localhost:3000/prestadores`. O cadastro grava nesse mesmo arquivo.
+
+6. Abra a pasta do projeto no VS Code. Clique com o botão direito em `index.html` e selecione **Open with Live Server**. Use o endereço aberto pela extensão para navegar pela aplicação.
+
+A conexão com a internet é usada para carregar as bibliotecas externas, a fonte e consultar o ViaCEP. Os favoritos ficam no navegador e na origem em que foram salvos. Eles persistem ao recarregar e reabrir a página, enquanto o armazenamento for mantido, e não são sincronizados entre dispositivos.
 
 ## Telas da Aplicação
 
-Em andamento.
+As imagens mostram as cinco páginas em execução, com a base demonstrativa. Nas capturas, o logotipo padrão substitui os retratos por precaução enquanto a autorização de uso estiver pendente.
+
+| Página | Desktop | Mobile |
+|---|---|---|
+| Início ([`index.html`](index.html)) | ![Página inicial no desktop](docs/capturas/inicio-desktop.png) | ![Página inicial no mobile](docs/capturas/inicio-mobile.png) |
+| Busca e filtros ([`prestadores.html`](prestadores.html)) | ![Busca de prestadores no desktop](docs/capturas/busca-desktop.png) | ![Busca de prestadores no mobile](docs/capturas/busca-mobile.png) |
+| Detalhes ([`prestador.html`](prestador.html)) | ![Detalhes de um prestador no desktop](docs/capturas/detalhes-desktop.png) | ![Detalhes de um prestador no mobile](docs/capturas/detalhes-mobile.png) |
+| Favoritos ([`favoritos.html`](favoritos.html)) | ![Favoritos no desktop](docs/capturas/favoritos-desktop.png) | ![Favoritos no mobile](docs/capturas/favoritos-mobile.png) |
+| Cadastro ([`cadastro.html`](cadastro.html)) | ![Cadastro no desktop](docs/capturas/cadastro-desktop.png) | ![Cadastro no mobile](docs/capturas/cadastro-mobile.png) |
+
+As páginas `perfil-cliente.html` e `editar-perfil.html` são ilustrativas e estão fora do fluxo funcional.
 
 ---
 

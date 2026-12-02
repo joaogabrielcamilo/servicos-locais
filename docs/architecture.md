@@ -7,177 +7,264 @@
 
 ## Design System
 
-O projeto utiliza uma identidade visual consistente entre as versões mobile e desktop do protótipo criado no Google Stitch.
+A identidade visual do protótipo no Google Stitch é aplicada por propriedades customizadas em [`assets/css/style.css`](../assets/css/style.css). O CSS distribui as mesmas cores, fontes e medidas entre as páginas e sobrescreve variáveis do Bootstrap para manter a aparência dos componentes.
 
 ### Cores
 
-- **Cor primária:** `#E05A2B`
-- **Cor secundária:** `#133842`
-- **Cor terciária:** `#E2E8F0`
-- **Cor neutra:** `#0F172A`
-
-A cor primária laranja será utilizada principalmente em botões e ações de destaque, ajudando o usuário a identificar rapidamente os elementos interativos mais importantes.
-
-A cor secundária azul escuro cria contraste com o laranja e será utilizada em textos, ícones e elementos que precisam de maior destaque visual.
-
-Os tons claros serão utilizados principalmente nos fundos, campos e elementos secundários, mantendo a interface limpa e facilitando a leitura.
+| Uso | Token | Valor |
+|---|---|---|
+| Ações primárias e realce | `--laranja` | `#a83301` |
+| Botão primário ao passar o mouse ou pressionar | `--laranja-escuro` | `#8d2c00` |
+| Fundo de realce na navegação | `--laranja-claro` | `#f9ebe6` |
+| Ações secundárias e ícones | `--azul` | `#41636e` |
+| Fundo das páginas | `--fundo` | `#faf8ff` |
+| Fundo de campos e botões secundários | `--campo` | `#f0f1ff` |
+| Filtros rápidos e estados de interação | `--lilas` | `#e9ecff` |
+| Texto principal | `--texto` | `#131b2e` |
+| Texto secundário | `--texto-suave` | `#456574` |
+| Bordas | `--borda` | `#eeedf4` |
 
 ### Tipografia
 
-A tipografia escolhida foi **Plus Jakarta Sans**.
+A fonte principal é **Plus Jakarta Sans**, com Arial e `sans-serif` como alternativas.
 
-Ela possui um estilo moderno, simples e de fácil leitura, funcionando bem tanto em telas menores, como celulares, quanto em layouts desktop.
+| Token | Valor | Uso |
+|---|---|---|
+| `--fs-base` | `clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem)` | Texto base |
+| `--fs-destaque` | `clamp(1.75rem, 1.1rem + 2vw, 2.75rem)` | Título da página inicial no desktop |
+| `--fs-titulo` | `clamp(1.375rem, 1.1rem + 1.2vw, 2rem)` | Títulos com estilo `.h3` |
+| `--fs-subtitulo` | `clamp(1.125rem, 1rem + 0.6vw, 1.5rem)` | Títulos com estilo `.h4` |
+| `--fs-secao` | `clamp(1rem, 0.95rem + 0.3vw, 1.25rem)` | Títulos com estilo `.h5` |
+| `--fs-item` | `clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem)` | Títulos com estilo `.h6` |
+| `--fs-pequena` | `0.75rem` | Textos pequenos e filtros rápidos |
+| `--fs-mini` | `0.6875rem` | Rótulos da barra inferior |
+
+### Formas e espaçamento
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--raio` | `0.75rem` | Bordas arredondadas dos campos e raio padrão do Bootstrap |
+| `--raio-grande` | `0.9375rem` | Bordas dos cards |
+| `--raio-pilula` | `50rem` | Filtros rápidos e links do cabeçalho |
+| `--sombra` | `0 0.125rem 0.25rem #1f233008` | Sombra dos cards |
+| `--sombra-media` | `0 0.25rem 0.8rem #17203b0a` | Sombra da busca inicial |
+| `--icone-botao` | `2.25rem` | Botões de ícone, como Menu e Favoritar |
+| `--icone-grande` | `3.4375rem` | Logo inicial e círculos das categorias |
+| `--altura-menu` | `4.75rem` | Espaço reservado para a barra inferior |
+
+O espaçamento entre linhas, colunas e componentes usa classes do Bootstrap, como `g-3`, `g-4`, `p-3` e `mb-3`. O CSS reutiliza medidas em `rem` nos elementos próprios.
 
 ### Logo
 
 A identidade visual do projeto utiliza uma logo formada por elementos relacionados diretamente à proposta do Serviços Locais:
 
-- o **marcador de localização** representa a busca por serviços próximos;
-- a **casa** representa o ambiente onde muitos desses serviços são realizados;
-- a **ferramenta** representa os profissionais prestadores de serviço.
+- O **marcador de localização** representa a busca por serviços próximos.
+- A **casa** representa o ambiente onde muitos desses serviços são realizados.
+- A **ferramenta** representa os profissionais prestadores de serviço.
 
 ## Tecnologias
 
-As principais tecnologias previstas para o desenvolvimento são:
-
-- **Framework CSS:** Bootstrap 5.3.8
-- **JavaScript:** JavaScript ES6+
-- **Biblioteca JavaScript:** jQuery
-- **API Pública:** ViaCEP
-- **API Fake:** JSON Server
-- **Persistência local:** `localStorage`
+| Tecnologia | Uso |
+|---|---|
+| HTML5 e CSS | Estrutura semântica das páginas e estilos próprios, incluindo os tokens do Design System. |
+| Bootstrap 5.3.8 | Grid, componentes visuais e painéis interativos. |
+| JavaScript | Validação do cadastro, busca, filtros, detalhes, favoritos e requisições com Fetch API e `async/await`. |
+| jQuery 3.7.1 | Eventos e atualização do contador de caracteres dos formulários. |
+| jQuery Mask Plugin 1.14.16 | Máscaras para telefone fixo, celular e CEP. |
+| Node.js e npm | Ambiente e gerenciamento das dependências para rodar o servidor local. O manifesto não fixa versões de Node.js ou npm. |
+| JSON Server 0.17.4 | API local de consulta e gravação sobre `db.json`. |
+| ViaCEP | Consulta pública do endereço por CEP no cadastro. |
+| Web Storage | Persistência local dos favoritos com `localStorage`. |
+| Git e GitHub | Versionamento e hospedagem do repositório. O `.gitignore` exclui dependências instaladas, `.env` e arquivos locais. |
 
 ## Framework CSS
 
-O framework CSS escolhido foi o **Bootstrap 5.3.8**.
-
-Ele será utilizado para construir o layout responsivo e substituir elementos visuais do protótipo por componentes e classes próprias do framework.
-
-O Bootstrap foi escolhido porque possui:
-
-- sistema de grid responsivo;
-- componentes prontos;
-- classes utilitárias para espaçamento e organização;
-- boa documentação;
-- suporte para layouts mobile e desktop.
-
-Além disso, os componentes JavaScript do Bootstrap 5 não dependem de jQuery.
+O framework CSS escolhido foi o **Bootstrap 5.3.8**, usado no grid responsivo, nos utilitários de alinhamento e espaçamento e nos componentes das telas. Os componentes JavaScript do Bootstrap 5 funcionam independentemente do jQuery.
 
 ## Componentes do Bootstrap
 
-No protótipo foram identificados vários elementos que poderão ser construídos utilizando componentes ou classes do Bootstrap.
+| Componente | Uso no catálogo |
+|---|---|
+| Navbar e grid | Cabeçalho e distribuição das colunas nas páginas. |
+| Cards, botões e badges | Prestadores, ações de navegação e identificação das categorias. |
+| Formulários e alertas | Cadastro, busca, filtros e mensagens de erro ou sucesso. |
+| Offcanvas | Menu do catálogo e painel de filtros no celular. |
 
-Os principais são:
+O CSS próprio define os atalhos da barra inferior, os filtros rápidos, o coração de favoritos e a apresentação dos ícones SVG. Esses elementos usam as mesmas cores, fontes e medidas dos componentes Bootstrap.
 
-1. **Navbar** — utilizada na navegação da aplicação.
-2. **Cards** — utilizados para exibir os prestadores de serviço.
-3. **Formulários** — utilizados no cadastro e na edição dos dados dos usuários.
-4. **Buttons** — utilizados em ações como cadastrar, salvar, favoritar e entrar em contato.
-5. **Badges** — podem ser utilizados para categorias, estados e informações rápidas.
+## Estrutura de Arquivos
 
-Esses elementos já aparecem visualmente no protótipo e serão substituídos pelas respectivas estruturas do Bootstrap durante a implementação.
+```text
+servicos-locais/
+├── .gitignore
+├── README.md
+├── index.html
+├── prestadores.html
+├── prestador.html
+├── favoritos.html
+├── cadastro.html
+├── perfil-cliente.html
+├── editar-perfil.html
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   ├── img/
+│   │   └── Logo, retratos em WebP e PNG e ícones SVG
+│   └── js/
+│       ├── formularios.js
+│       ├── viacep.js
+│       ├── lista-prestadores.js
+│       ├── favoritos.js
+│       └── detalhes-prestador.js
+├── docs/
+│   ├── prd.md
+│   ├── architecture.md
+│   └── capturas/
+│       └── Capturas em PNG das cinco telas, em desktop e mobile
+├── db.json
+├── package.json
+└── package-lock.json
+```
+
+| Script | Responsabilidade |
+|---|---|
+| `formularios.js` | Valida campos, aplica máscaras, atualiza contadores, verifica duplicidade e envia o cadastro. |
+| `viacep.js` | Consulta o CEP, preenche os campos de endereço e preserva correções manuais quando o CEP permanece igual. |
+| `lista-prestadores.js` | Consulta os prestadores, monta os cards e aplica a busca e os filtros. |
+| `favoritos.js` | Lê e grava IDs no navegador e controla a exibição e os filtros da página de favoritos. |
+| `detalhes-prestador.js` | Lê o ID da URL, consulta um prestador e monta seus detalhes. |
+
+No cadastro, a ordem é jQuery, plugin de máscara, `formularios.js` e `viacep.js`. Busca e favoritos carregam `favoritos.js` antes de `lista-prestadores.js` e usam a mesma função para montar os cards. A página de detalhes carrega `favoritos.js` antes de `detalhes-prestador.js` e reutiliza as mesmas funções de leitura e atualização. O bundle do Bootstrap é carregado antes dos scripts próprios.
 
 ## API Pública
 
-A API pública escolhida para o projeto foi a **ViaCEP**.
-
-Ela será utilizada durante o cadastro de prestadores para consultar automaticamente informações de endereço a partir do CEP informado.
-
-A ViaCEP foi escolhida porque:
-
-- não exige chave de autenticação;
-- possui resposta simples em JSON;
-- facilita o preenchimento do formulário;
-- reduz a quantidade de informações que o usuário precisa digitar;
-- ajuda a manter cidade e bairro padronizados.
+O ViaCEP consulta o CEP informado no cadastro, sem exigir chave de acesso.
 
 ### Endpoint
 
 ```text
-https://viacep.com.br/ws/{cep}/json/
+GET https://viacep.com.br/ws/{cep}/json/
 ```
 
-Caso o CEP seja válido, poderão ser utilizados dados como:
+A aplicação envia os oito dígitos do CEP. Preenche os campos com `logradouro`, `bairro`, `localidade` e `uf` retornados. Por exemplo, um trecho de resposta pode conter `{"localidade":"Guarapuava","uf":"PR"}`.
 
-- logradouro;
-- bairro;
-- cidade;
-- estado.
-
-Caso o CEP seja inválido ou não seja encontrado, o sistema deverá informar o usuário.
+A validação do formulário impede consultas com CEP incompleto ou de formato inválido. Quando a API sinaliza CEP inexistente, o formulário exibe a mensagem correspondente. Em caso de falha na consulta, o visitante pode preencher o endereço manualmente.
 
 ## API Fake
 
-Durante o desenvolvimento será utilizado o **JSON Server** para simular uma API e armazenar os dados da aplicação.
+O JSON Server lê e grava em [`db.json`](../db.json). O script `npm run server` inicia a API em `http://localhost:3000`.
 
-Os principais dados serão:
+### Rotas da API
 
-- categorias;
-- prestadores;
-- serviços.
+| Método e rota usados pela aplicação | Finalidade | Exemplo |
+|---|---|---|
+| `GET /prestadores` | Carrega a lista para busca, favoritos e verificação de duplicidade antes do cadastro. | A resposta é um vetor de prestadores. Um trecho de registro é `{"id":"1","categoriaId":"Eletricista"}`. |
+| `GET /prestadores/:id` | Consulta os dados de um profissional para a tela de detalhes. | `GET /prestadores/1` retorna o registro com ID `"1"`. |
+| `POST /prestadores` | Grava um cadastro validado e recebe a resposta da API. O JSON Server gera o ID. | O corpo contém os campos do dicionário de prestador, com valores como `{"categoriaId":"Pedreiro","estado":"PR","emergencia":false}`, além dos demais campos do formulário. |
+
+O JSON Server oferece operações genéricas para as coleções do arquivo. A aplicação utiliza apenas as três rotas da tabela. As categorias usadas nos controles HTML correspondem à coleção `categorias`.
+
+Antes do POST, o formulário faz um GET e compara os dígitos do telefone e a categoria. A coincidência dos dois campos impede a gravação e gera um aviso. Se o GET falhar, o POST é interrompido. A lista, os favoritos e os detalhes exibem mensagens quando a API necessária está indisponível. Na tela de detalhes, um HTTP 404 indica prestador inexistente, e uma URL sem ID é tratada antes da consulta.
 
 ## Persistência Local
 
-O `localStorage` será utilizado para armazenar os prestadores favoritos do usuário no próprio navegador.
+As páginas de busca, favoritos e detalhes compartilham a chave `favoritos` no `localStorage` da mesma origem. O valor é um vetor de IDs em formato de string, como `["1","5"]`. Na escrita, `JSON.stringify()` converte o vetor e `setItem()` grava o texto. Na leitura, `getItem()` recupera o valor e `JSON.parse()` reconstrói o vetor.
+
+Os favoritos permanecem no mesmo navegador após recarregar ou fechar a página enquanto o armazenamento for mantido. O conteúdo fica restrito à origem em que foi salvo e não é sincronizado com outros dispositivos.
 
 ## Modelo de Dados
+
+A base demonstrativa contém seis categorias e sete prestadores. Cada prestador indica uma categoria por meio de `categoriaId`. Uma categoria pode estar associada a vários prestadores. O diagrama descreve a referência entre os objetos JSON.
 
 ```mermaid
 erDiagram
     CATEGORIA ||--o{ PRESTADOR : classifica
-    PRESTADOR ||--o{ SERVICO : oferece
 
     CATEGORIA {
-        string id PK
+        string id
         string nome
     }
 
     PRESTADOR {
-        string id PK
+        string id
         string nome
-        string categoriaId FK
+        string categoriaId
+        string categoriaNome
         string telefone
         string cidade
+        string estado
         string cep
         string endereco
+        string bairro
         string descricao
-    }
-
-    SERVICO {
-        string id PK
-        string prestadorId FK
-        string nome
-        string descricao
-        decimal preco
+        string foto
+        boolean emergencia
     }
 ```
 
-### Categoria
+### Dicionário de Dados
+
+#### Categoria
 
 Representa o tipo de serviço, como eletricista, pedreiro, encanador, diarista, pintor ou jardineiro.
 
-### Prestador
+| Campo | Tipo | Finalidade |
+|---|---|---|
+| `id` | Texto | Identifica a categoria e corresponde ao valor usado nos filtros e no cadastro. |
+| `nome` | Texto | Nome apresentado para a categoria. |
+
+#### Prestador
 
 Representa o profissional cadastrado na plataforma.
 
-### Serviço
+| Campo | Tipo | Preenchimento e finalidade |
+|---|---|---|
+| `id` | Texto | Identificador usado por cards, detalhes e favoritos. O servidor gera o ID no POST. |
+| `nome` | Texto | Obrigatório. Nome de exibição, com pelo menos 3 caracteres após retirar os espaços das extremidades. |
+| `categoriaId` | Texto | Obrigatório. Valor da opção escolhida de categoria. |
+| `categoriaNome` | Texto | Preenchido pelo cadastro com o nome da categoria selecionada. Usado na exibição. |
+| `telefone` | Texto | Obrigatório no formulário, com DDD. Vazio na base demonstrativa. |
+| `cidade` | Texto | Obrigatório. Cidade usada na exibição e nos filtros. |
+| `estado` | Texto | Obrigatório no cadastro atual. Sigla de UF. Pode estar ausente em registros antigos. |
+| `cep` | Texto | Obrigatório no formulário. Usado na consulta ao ViaCEP. Vazio na base demonstrativa. |
+| `endereco` | Texto | Composto automaticamente a partir de logradouro, bairro e UF. Vazio na base demonstrativa. |
+| `bairro` | Texto | Opcional. Bairro usado na exibição e nos filtros. |
+| `descricao` | Texto | Obrigatório. Descrição do serviço, limitada a 160 caracteres no formulário. |
+| `foto` | Texto | Caminho da imagem. O formulário usa o logotipo padrão nos novos cadastros. |
+| `emergencia` | Booleano | Caixa opcional no formulário. O cadastro grava `true` quando marcada e `false` quando desmarcada. |
 
-Representa um serviço oferecido por um prestador.
+### Estrutura do Banco de Dados
+
+As coleções `categorias` e `prestadores` são vetores na raiz de `db.json`. Este recorte usa dados da base demonstrativa.
+
+```json
+{
+  "categorias": [{"id": "Eletricista", "nome": "Eletricista"}],
+  "prestadores": [{"id": "1", "categoriaId": "Eletricista", "cidade": "Guarapuava", "estado": "PR"}]
+}
+```
 
 ## Telas Principais do Protótipo
 
-O protótipo possui versões mobile e desktop e contempla as seguintes telas:
+A aplicação tem cinco telas funcionais com versões mobile e desktop.
 
-1. **Home / Busca** — pesquisa e seleção de categorias.
-2. **Listagem de Prestadores** — exibição dos profissionais encontrados.
-3. **Perfil do Prestador** — informações detalhadas do profissional.
-4. **Favoritos** — profissionais salvos pelo usuário.
-5. **Cadastro de Prestador** — formulário para cadastro de novos profissionais.
-6. **Editar Perfil / Excluir Cadastro** — alteração dos dados cadastrados.
-7. **Perfil do Cliente** — informações pessoais e acesso aos favoritos.
+| Arquivo | Tela |
+|---|---|
+| `index.html` | Página inicial com pesquisa e seleção de categorias. |
+| `prestadores.html` | Busca de profissionais e filtros combináveis. |
+| `prestador.html` | Detalhes de um prestador consultado pelo ID. |
+| `favoritos.html` | Prestadores salvos no navegador. |
+| `cadastro.html` | Cadastro de profissional com validação e consulta de CEP. |
+
+As telas `perfil-cliente.html` e `editar-perfil.html` permanecem como ilustrações do protótipo original, fora do fluxo funcional.
 
 ## Responsividade
 
-O protótipo foi desenvolvido considerando versões **Mobile** e **Desktop**.
+O grid do Bootstrap e o CSS próprio adaptam as colunas, os cards e a navegação para celulares e computadores. As media queries próprias começam em `768px` e `992px`. O logotipo usa `picture` com fontes WebP e alternativa PNG. Os cards e os detalhes também usam `picture`, com ajuste de proporção via `object-fit`.
 
-Durante a implementação, o sistema de grid e os breakpoints do Bootstrap serão utilizados para adaptar a disposição dos elementos de acordo com o tamanho da tela.
+## Limitações
+
+- As consultas e o cadastro dependem do JSON Server em execução no computador de quem acessa.
+- O catálogo é público e funciona sem autenticação ou contas de usuários. A checagem demonstrativa de duplicidade ocorre no frontend e pode falhar em envios simultâneos.
+- Os favoritos ficam restritos ao navegador e à origem. O ViaCEP é necessário para o preenchimento automático do endereço.
+- Os registros demonstrativos têm telefone, CEP e endereço vazios.
