@@ -21,6 +21,8 @@ function mostrarMensagemLista(texto, classe) {
 function criarCardPrestador(prestador, aoAlterarFavorito) {
     var card = modeloPrestador.content.firstElementChild.cloneNode(true);
     var linkFoto = card.querySelector(".link-foto-prestador");
+    var linksDetalhes = card.querySelectorAll('a[href="prestador.html"]');
+    var enderecoDetalhes = "prestador.html?id=" + encodeURIComponent(prestador.id);
     var fonteFoto = card.querySelector(".foto-webp");
     var foto = card.querySelector("img");
     var nome = card.querySelector(".nome-prestador");
@@ -30,6 +32,10 @@ function criarCardPrestador(prestador, aoAlterarFavorito) {
     var caminhoFoto = prestador.foto || "assets/img/logo-64.webp";
     var bairro = (prestador.bairro || "").trim();
     var cidade = (prestador.cidade || "").trim();
+
+    linksDetalhes.forEach(function (link) {
+        link.href = enderecoDetalhes;
+    });
 
     linkFoto.setAttribute("aria-label", "Ver perfil de " + prestador.nome);
     fonteFoto.srcset = caminhoFoto;
