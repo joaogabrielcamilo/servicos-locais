@@ -5,6 +5,10 @@ var campoCidade = document.querySelector("#cidadeCadastro");
 var campoEstado = document.querySelector("#estadoCadastro");
 var mensagemViaCep = document.querySelector("#mensagemViaCep");
 var mensagemSucessoCadastro = document.querySelector("#mensagemCadastro");
+var cepAnterior = campoCep.value.replace(/\D/g, "");
+var ultimoCepConsultado = "";
+var versaoConsultaCep = 0;
+var mensagemCepInexistente = "CEP não encontrado. Confira o número informado.";
 
 function limparEndereco() {
     campoLogradouro.value = "";
@@ -26,6 +30,15 @@ function mostrarMensagemViaCep(texto, classe) {
 
 // Limpa o endereço anterior quando o CEP muda.
 campoCep.addEventListener("input", function () {
+    var cepAtual = campoCep.value.replace(/\D/g, "");
+
+    if (cepAtual === cepAnterior) {
+        return;
+    }
+
+    cepAnterior = cepAtual;
+    ultimoCepConsultado = "";
+    versaoConsultaCep++;
     limparEndereco();
     esconderMensagemViaCep();
     campoCep.setCustomValidity("");
@@ -38,7 +51,16 @@ campoCep.addEventListener("input", function () {
 
 // Consulta o endereço quando o usuário sai do campo CEP.
 campoCep.addEventListener("blur", async function () {
-    var cepConsultado = campoCep.value.replace("-", "");
+    var cepConsultado = campoCep.value.replace(/\D/g, "");
+
+    if (cepConsultado !== "" && cepConsultado === ultimoCepConsultado) {
+        return;
+    }
+
+    // Permite consultar novamente um CEP que a API não encontrou.
+    if (campoCep.validationMessage === mensagemCepInexistente) {
+        campoCep.setCustomValidity("");
+    }
 
     // A validação existente impede consultas com CEP incompleto ou inválido.
     if (!campoCep.reportValidity()) {
@@ -55,6 +77,7 @@ campoCep.addEventListener("blur", async function () {
     esconderMensagemViaCep();
     mensagemSucessoCadastro.classList.add("d-none");
     campoCep.setCustomValidity("Aguarde a consulta do CEP.");
+    var consultaAtual = ++versaoConsultaCep;
 
     try {
         // Consulta o endereço na API ViaCEP.
@@ -62,7 +85,7 @@ campoCep.addEventListener("blur", async function () {
             method: "GET"
         });
 
-        if (campoCep.value.replace("-", "") !== cepConsultado) {
+        if (consultaAtual !== versaoConsultaCep || campoCep.value.replace(/\D/g, "") !== cepConsultado) {
             return;
         }
 
@@ -72,15 +95,17 @@ campoCep.addEventListener("blur", async function () {
 
         var endereco = await resposta.json();
 
-        if (campoCep.value.replace("-", "") !== cepConsultado) {
+        if (consultaAtual !== versaoConsultaCep || campoCep.value.replace(/\D/g, "") !== cepConsultado) {
             return;
         }
 
         if (endereco.erro) {
-            campoCep.setCustomValidity("CEP não encontrado. Confira o número informado.");
-            mostrarMensagemViaCep("CEP não encontrado. Confira o número informado.", "alert-danger");
+            campoCep.setCustomValidity(mensagemCepInexistente);
+            mostrarMensagemViaCep(mensagemCepInexistente, "alert-danger");
             return;
         }
+
+        ultimoCepConsultado = cepConsultado;
 
         // Preenche os campos com os dados recebidos.
         campoCep.setCustomValidity("");
@@ -96,7 +121,7 @@ campoCep.addEventListener("blur", async function () {
 
         mostrarMensagemViaCep("Endereço encontrado. Confira os dados.", "alert-success");
     } catch (erro) {
-        if (campoCep.value.replace("-", "") !== cepConsultado) {
+        if (consultaAtual !== versaoConsultaCep || campoCep.value.replace(/\D/g, "") !== cepConsultado) {
             return;
         }
 
@@ -108,5 +133,14 @@ campoCep.addEventListener("blur", async function () {
 
 // Remove o aviso do ViaCEP quando o formulário foi validado.
 formularioCadastro.addEventListener("submit", function () {
+    esconderMensagemViaCep();
+});
+
+formularioCadastro.addEventListener("reset", function () {
+    cepAnterior = "";
+    ultimoCepConsultado = "";
+    versaoConsultaCep++;
+    campoCep.setCustomValidity("");
+    campoCep.classList.remove("is-invalid");
     esconderMensagemViaCep();
 });

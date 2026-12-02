@@ -2,12 +2,12 @@
 var formularioCadastro = document.querySelector("#formCadastro");
 var mensagemCadastro = document.querySelector("#mensagemCadastro");
 
-function definirMensagemDeErro(campo) {
+function definirMensagemDeErro(campo, conteudoVazio, conteudoCurto) {
     var mensagem = "";
 
     if (campo.validity.customError) {
         mensagem = campo.validationMessage;
-    } else if (campo.validity.valueMissing) {
+    } else if (campo.validity.valueMissing || conteudoVazio) {
         if (campo.name === "categoria") {
             mensagem = "Selecione uma categoria.";
         } else if (campo.id === "nomeCadastro" || campo.id === "nomeEdicao" || campo.id === "nomeCliente") {
@@ -19,7 +19,7 @@ function definirMensagemDeErro(campo) {
         } else {
             mensagem = "Preencha os campos obrigatórios.";
         }
-    } else if (campo.validity.tooShort) {
+    } else if (campo.validity.tooShort || conteudoCurto) {
         if (campo.id === "nomeCadastro" || campo.id === "nomeEdicao" || campo.id === "nomeCliente") {
             mensagem = "Informe um nome com pelo menos 3 caracteres.";
         } else if (campo.classList.contains("telefone-br")) {
@@ -147,6 +147,20 @@ if (formularioCadastro && mensagemCadastro) {
         if (botaoCadastro.disabled) {
             return;
         }
+
+        // Verifica os campos com o mesmo texto que será enviado no cadastro.
+        var campoNome = formularioCadastro.elements.nome;
+        var camposTexto = [campoNome, formularioCadastro.elements.cidade, formularioCadastro.elements.descricao];
+
+        camposTexto.forEach(function (campo) {
+            var texto = campo.value.trim();
+            var conteudoVazio = texto === "";
+            var conteudoCurto = campo === campoNome && texto.length < campo.minLength;
+
+            if (conteudoVazio || conteudoCurto) {
+                definirMensagemDeErro(campo, conteudoVazio, conteudoCurto);
+            }
+        });
 
         if (!formularioCadastro.checkValidity()) {
             formularioCadastro.reportValidity();
