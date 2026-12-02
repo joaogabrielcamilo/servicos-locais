@@ -38,7 +38,7 @@
       "endereco": "",
       "bairro": "Centro",
       "descricao": "Cadastro demonstrativo. Exemplo de instalação e reparo de tomadas, luminárias e circuitos residenciais.",
-      "foto": "assets/img/carlos.webp",
+      "foto": "assets/img/logo-64.webp",
       "emergencia": true
     },
     {
@@ -53,7 +53,7 @@
       "endereco": "",
       "bairro": "Conradinho",
       "descricao": "Cadastro demonstrativo. Exemplo de pequenos reparos em alvenaria e assentamento de pisos.",
-      "foto": "assets/img/mariana.webp",
+      "foto": "assets/img/logo-64.webp",
       "emergencia": false
     },
     {
@@ -68,7 +68,7 @@
       "endereco": "",
       "bairro": "Centro",
       "descricao": "Cadastro demonstrativo. Exemplo de manutenção de quadros elétricos e troca de disjuntores.",
-      "foto": "assets/img/roberto.webp",
+      "foto": "assets/img/logo-64.webp",
       "emergencia": true
     },
     {
@@ -83,7 +83,7 @@
       "endereco": "",
       "bairro": "Água Verde",
       "descricao": "Cadastro demonstrativo. Exemplo de limpeza e organização de ambientes residenciais.",
-      "foto": "assets/img/ana.webp",
+      "foto": "assets/img/logo-64.webp",
       "emergencia": true
     },
     {
@@ -98,7 +98,7 @@
       "endereco": "",
       "bairro": "Batel",
       "descricao": "Cadastro demonstrativo. Exemplo de poda de plantas, corte de grama e manutenção de canteiros.",
-      "foto": "assets/img/carlos-eduardo.webp",
+      "foto": "assets/img/logo-64.webp",
       "emergencia": false
     },
     {
@@ -113,7 +113,7 @@
       "endereco": "",
       "bairro": "Conradinho",
       "descricao": "Cadastro demonstrativo. Exemplo de reparo de vazamentos e troca de torneiras e sifões.",
-      "foto": "assets/img/renata.webp",
+      "foto": "assets/img/logo-64.webp",
       "emergencia": true
     },
     {
@@ -128,7 +128,7 @@
       "endereco": "",
       "bairro": "Centro",
       "descricao": "Cadastro demonstrativo. Exemplo de preparação e pintura de paredes e tetos.",
-      "foto": "assets/img/marcos.webp",
+      "foto": "assets/img/logo-64.webp",
       "emergencia": false
     }
   ]

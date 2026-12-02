@@ -98,7 +98,7 @@ A conexão com a internet é usada para carregar as bibliotecas externas, a font
 
 ## Telas da Aplicação
 
-As imagens mostram as cinco páginas em execução, com a base demonstrativa. Nas capturas, o logotipo padrão substitui os retratos por precaução enquanto a autorização de uso estiver pendente.
+As imagens mostram as cinco páginas em execução, com a base demonstrativa. O logotipo é a imagem padrão dos prestadores na aplicação e nas capturas.
 
 | Página | Desktop | Mobile |
 |---|---|---|

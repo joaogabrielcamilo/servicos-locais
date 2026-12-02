@@ -109,7 +109,7 @@ servicos-locais/
 │   ├── css/
 │   │   └── style.css
 │   ├── img/
-│   │   └── Logo, retratos em WebP e PNG e ícones SVG
+│   │   └── Logotipo e imagem padrão em WebP e PNG e ícones SVG
 │   └── js/
 │       ├── formularios.js
 │       ├── viacep.js
@@ -230,7 +230,7 @@ Representa o profissional cadastrado na plataforma.
 | `endereco` | Texto | Composto automaticamente a partir de logradouro, bairro e UF. Vazio na base demonstrativa. |
 | `bairro` | Texto | Opcional. Bairro usado na exibição e nos filtros. |
 | `descricao` | Texto | Obrigatório. Descrição do serviço, limitada a 160 caracteres no formulário. |
-| `foto` | Texto | Caminho da imagem. O formulário usa o logotipo padrão nos novos cadastros. |
+| `foto` | Texto | Caminho do logotipo padrão registrado na base demonstrativa e nos novos cadastros. A interface usa essa imagem para todos os prestadores. |
 | `emergencia` | Booleano | Caixa opcional no formulário. O cadastro grava `true` quando marcada e `false` quando desmarcada. |
 
 ### Estrutura do Banco de Dados

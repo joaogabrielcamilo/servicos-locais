@@ -10,24 +10,15 @@ function mostrarErroDetalhes(texto) {
 function exibirDetalhesPrestador(prestador) {
     var foto = document.querySelector("#fotoPrestador");
     var fotoWebp = document.querySelector("#fotoPrestadorWebp");
-    var caminhoFoto = prestador.foto || "assets/img/logo-64.webp";
     var nome = prestador.nome || "";
     var categoria = prestador.categoriaNome || prestador.categoriaId || "";
     var telefone = prestador.telefone || "";
     var descricao = prestador.descricao || "";
     var local = [prestador.bairro, prestador.cidade, prestador.estado].filter(Boolean).join(", ");
 
-    fotoWebp.srcset = caminhoFoto;
-
-    if (caminhoFoto === "assets/img/logo-64.webp") {
-        foto.src = "assets/img/logo.png";
-    } else {
-        foto.src = caminhoFoto.replace(/\.webp$/, ".png");
-    }
-
-    if (nome) {
-        foto.alt = "Foto de " + nome;
-    }
+    fotoWebp.srcset = "assets/img/logo-64.webp";
+    foto.src = "assets/img/logo.png";
+    foto.alt = "";
 
     document.querySelector("#nomePrestador").textContent = nome;
     document.querySelector("#especialidadePrestador").textContent = categoria;

@@ -29,7 +29,6 @@ function criarCardPrestador(prestador, aoAlterarFavorito) {
     var categoria = card.querySelector(".etiqueta");
     var local = card.querySelector(".local-prestador");
     var favorito = card.querySelector(".favorito-prestador");
-    var caminhoFoto = prestador.foto || "assets/img/logo-64.webp";
     var bairro = (prestador.bairro || "").trim();
     var cidade = (prestador.cidade || "").trim();
 
@@ -38,15 +37,9 @@ function criarCardPrestador(prestador, aoAlterarFavorito) {
     });
 
     linkFoto.setAttribute("aria-label", "Ver perfil de " + prestador.nome);
-    fonteFoto.srcset = caminhoFoto;
-
-    if (caminhoFoto === "assets/img/logo-64.webp") {
-        foto.src = "assets/img/logo.png";
-    } else {
-        foto.src = caminhoFoto.replace(".webp", ".png");
-    }
-
-    foto.alt = "Foto de " + prestador.nome;
+    fonteFoto.srcset = "assets/img/logo-64.webp";
+    foto.src = "assets/img/logo.png";
+    foto.alt = "";
     nome.textContent = prestador.nome || "Prestador";
     categoria.textContent = prestador.categoriaNome || prestador.categoriaId || "Serviço local";
 
