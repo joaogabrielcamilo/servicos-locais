@@ -42,9 +42,9 @@ Bootstrap, jQuery e jQuery Mask Plugin são carregados por CDN nas páginas que 
 
 ## Link para o site em produção
 
-Publicação no GitHub Pages pendente. O endereço definitivo será inserido após a publicação.
+[Acessar o site publicado](https://joaogabrielcamilo.github.io/servicos-locais/)
 
-O GitHub Pages hospedará o frontend. O JSON Server continuará em `http://localhost:3000`, no computador de quem acessa a aplicação. Sem o servidor local, as telas que precisam consultar ou gravar dados da API exibem mensagens de erro.
+O frontend está hospedado no GitHub Pages. O JSON Server roda em `http://localhost:3000` no computador de cada usuário. Ao abrir o site publicado, o navegador pode pedir permissão de acesso à rede local para conectar à API. Se o JSON Server estiver desligado, as funcionalidades que dependem dele exibem uma mensagem de erro.
 
 ## Checklist de Funcionalidades
 
