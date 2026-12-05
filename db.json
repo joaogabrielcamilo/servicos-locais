@@ -132,19 +132,19 @@
       "emergencia": false
     },
     {
-      "nome": "544554l",
+      "nome": "João Gabriel Camilo",
       "categoriaId": "Pedreiro",
       "categoriaNome": "Pedreiro",
-      "telefone": "(45) 5455-4554",
+      "telefone": "(42) 99863-5360",
       "cidade": "Guarapuava",
       "estado": "PR",
       "cep": "85060-000",
       "endereco": "Rua Vereador Olinto Rosa Pimentel, São Cristóvão, PR",
       "bairro": "São Cristóvão",
-      "descricao": "654re654g65er465465re4g4re98g4er",
+      "descricao": "Dale Dale",
       "foto": "assets/img/logo-64.webp",
-      "emergencia": false,
-      "id": "sNwqbXE"
+      "emergencia": true,
+      "id": "0kS9KvM"
     }
   ]
 }
